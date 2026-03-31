@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Recommender System</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: black;
+        }
+
+        .text-white {
+            color: white;
+        }
+
+        .card {
+            background-color: #222;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" style="background-color:#f4f408">
+    <a class="navbar-brand">My Book Recommender</a>
+    <ul class="nav navbar-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/recommend">Recommend</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <!-- Title -->
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="text-white" style="font-size:50px">Recommend Books</h1>
+
+            <!-- Form -->
+            <form action="/recommend_books" method="post" class="search-box">
+                <input name="user_input" type="text" class="form-control"
+                       placeholder="Enter book name or author name"><br>
+                <input type="submit" class="btn btn-lg btn-warning" value="Get Recommendations">
+            </form>
+
+            <!-- 🔴 ERROR MESSAGE -->
+            {% if error %}
+                <div class="alert alert-danger">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- 📚 RECOMMENDATIONS -->
+    <div class="row">
+
+        {% if data %}
+            {% for i in data %}
+                <div class="col-md-3" style="margin-top:50px">
+                    <div class="card">
+                        <img src="{{ i[2] }}" alt="{{ i[0] }}">
+                        <p class="text-white">{{ i[0] }}</p>
+                        <h4 class="text-white">{{ i[1] }}</h4>
+                    </div>
+                </div>
+            {% endfor %}
+
+        {% elif not error %}
+            <!-- ⚪ EMPTY STATE -->
+            <div class="col-md-12">
+                <p class="text-white" style="margin-top:20px; font-size:18px;">
+                    No recommendations yet. Try searching for a book 🔍
+                </p>
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
